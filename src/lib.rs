@@ -959,7 +959,7 @@ impl<T: Activated + ?Sized> Capture<T> {
                     // packet was read without issue
                     Ok(Packet::new(
                         &*(&*header as *const raw::pcap_pkthdr as *const PacketHeader),
-                        slice::from_raw_parts(packet, (*header).caplen as _),
+                        slice::from_raw_parts(packet, (*header).len as _),
                     ))
                 }
                 0 => {
